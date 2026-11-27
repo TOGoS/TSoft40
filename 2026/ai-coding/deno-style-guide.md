@@ -64,6 +64,33 @@ Deno/TypeScript-specific decisions.
 - Application-level code (build scripts like `make.ts`, CLIs) is
   free to use `Deno.*` directly.
 
+## Exiting command-line programs
+
+In line with 'calculate first, do I/O last' principle,
+a common structure for command-line programs is:
+
+```
+function parseArgs(args:string[]) : Action { ... }
+
+function execute(action:Action) : Promise<number> { ... }
+
+if (import.meta.main) {
+  // Intermediate variables to make purpose clear in example; inlining is fine:
+  const action = parseArgs(Deno.args);
+  const code = await execute(action);
+  Deno.exit(code);
+}
+```
+
+This allows parse and execute to be composed,
+should the script be used as a library.
+
+Depending on project, `execute` may take an 'action context',
+which essentially acts as a collection of capabilities
+allowing the caller to override an effective current directory,
+environment variables, standard input/output streams, and so on.
+This is a somewhat abstract pattern; there is not yet a standard structure for such a context object.
+
 ## Style details
 
 - cuddled braces: the space, if any, goes *inside* the parens --
