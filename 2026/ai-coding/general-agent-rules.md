@@ -257,11 +257,14 @@ The same agent running under CoPilot uses
 
 ## Git usage
 
-Don't rewrite history unless the architect asks you to.
+Never push to remotes.  Only the human user should ever run `git push`.
 
-It's better to record a linear history that encodes mistakes
-(which we can always clean up later)
-than to make a confusing mess with dumbled rebases.
+Do not rewrite history without explicit instruction to do so;
+it's too easy to fumble branch rewriting/rebasing, and multiple histories can be confusing.
+Instead, use `--fixup` to fix recent mistakes, or just tell the architect about
+quirks of the history (e.g. "commit xyz was more broken than we thought").
+The architect will personally rewrite Git history if/when they see fit,
+and will explicitly ask the agent for assistance if it is wanted.
 
 ## Project notes and agent handoff
 
