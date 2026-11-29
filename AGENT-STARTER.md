@@ -44,6 +44,10 @@ Read the files matching the language(s) and framework(s) in play:
   - Deno/TypeScript: type-vs-interface usage, module/test file
     conventions (including `.io.test.ts` for I/O tests), testing.
 
+- [2026/ai-coding/push-sinks.md](2026/ai-coding/push-sinks.md)
+  - Push-based stream processing; I'll often request parsers
+    and other stream processors be written in this style.
+
 More language- and framework-specific files are planned (etc.) but not yet written;
 you might check the directory itself for what exists in case we fail to update this file.
 
