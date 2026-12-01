@@ -57,6 +57,11 @@ Read the files matching the language(s) and framework(s) in play:
     link-path derivation,
     and so on.
 
+- [2026/ai-coding/review-prompts.md](2026/ai-coding/review-prompts.md)
+  - Reusable two-agent review prompts for simplification passes
+    (subtraction auditor + change-simulation reviewer);
+    agreement = act, disagreement = the owner's list.
+
 More language- and framework-specific files are planned (etc.) but not yet written;
 you might check the directory itself for what exists in case we fail to update this file.
 
