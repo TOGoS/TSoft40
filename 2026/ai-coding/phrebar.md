@@ -89,6 +89,10 @@ the forking component's whole purpose is registry access. Default to flat
 value-passing so component graphs stay simple; reach for the registry link
 only when it measurably simplifies the code or is functionally required --
 and say which in a comment, so the next reader knows it was a choice.
+(Historically, the registry link was often just laziness -- hand-written code
+taking the easy context grab. With agents churning out code "like a madman",
+the extra precision at construction time is cheap, so the balance has shifted
+toward values.)
 
 ## Rule 6 -- `getFoo()` for settings, `loadFoo()` for components
 
