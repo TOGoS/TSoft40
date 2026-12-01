@@ -72,13 +72,23 @@ TS1009 taint flow).
   ladders look helpful and read like archaeology during every incident
   that isn't about them.
 
-## Rule 5 -- constructors take values, not contexts
+## Rule 5 -- constructors take values, not contexts (by default)
 
-`new App_Database($path)` -- not `new App_Database($registry)`. A component
+Prefer `new App_Database($path)` over `new App_Database($registry)`. A component
 that receives its *resolved inputs* is testable without a registry,
 serialization-safe, and never surprises you with which ambient state it
 consulted when. Resolution is the Registry's job (`loadDatabase()` calls
 `requireConfig()` and hands over the result).
+
+This is a rule of thumb about defaults, not a prohibition. A link back to
+the Registry is legitimate -- sometimes clearly simpler, sometimes
+necessary -- when a component needs many siblings, or needs to *fork* the
+Registry for alternate-universe analysis: cloning it via `withConfig()` to
+evaluate candidate settings in isolation is a real production pattern, and
+the forking component's whole purpose is registry access. Default to flat
+value-passing so component graphs stay simple; reach for the registry link
+only when it measurably simplifies the code or is functionally required --
+and say which in a comment, so the next reader knows it was a choice.
 
 ## Rule 6 -- `getFoo()` for settings, `loadFoo()` for components
 
