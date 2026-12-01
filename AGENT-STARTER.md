@@ -48,6 +48,15 @@ Read the files matching the language(s) and framework(s) in play:
   - Push-based stream processing; I'll often request parsers
     and other stream processors be written in this style.
 
+- [2026/ai-coding/phrebar.md](2026/ai-coding/phrebar.md)
+  - Phrebar/PHPTemplateProject-style PHP web apps:
+    Registry scoping,
+    explicit separation of values from different roles (solve the Bobby Tables problem without 'sanitizing'),
+    configuration conventions,
+    [sub]views streamable-by-default,
+    link-path derivation,
+    and so on.
+
 More language- and framework-specific files are planned (etc.) but not yet written;
 you might check the directory itself for what exists in case we fail to update this file.
 
