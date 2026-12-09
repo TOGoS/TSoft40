@@ -131,8 +131,8 @@ and using high numbers with lots of digits for other probably-throwaway things.
 
 An RDF+XML file called ".projbase.rdf.xml" in a project directory
 can hold some metadata about the project.  The root element
-of that file should describe a `http://ns.nuke24.net/X-2024/Project/Projbase`,
-and might include attributes like `http://ns.nuke24.net/X-2024/Project/projbaseName`,
+of that file should describe a `tag:nuke24.net,2024:projbase:Projbase`,
+and might include attributes like `tag:nuke24.net,2024:projbase:projbaseName`,
 `http://purl.org/dc/terms/title`, and `http://purl.org/dc/terms/description`
 
 See https://www.nuke24.net/docs/ns/namespaces.tef for more terms.
