@@ -127,3 +127,24 @@ implements Foobricator
 ```
 
 One tab per indent.  This applies to regular code blocks, parameter lists, and array contents.
+
+## Versioning
+
+(This is especially applicable to Maven projects with `pom.xml`,
+which is where `-SNAPSHOT` comes from
+(otherwise we use a `-dev` suffix to mean the same thing),
+but generally applicable to non-Maven projects, also.)
+
+Only bump versions when something nameable happened; changes that
+affect neither output nor behavior need no bump - `-SNAPSHOT` already
+means "moving target".
+
+When bumping: `-SNAPSHOT` versions end in an ODD patch number. Even
+patch numbers are reserved for tagged commits, so a version's parity
+alone says whether provenance citing it can resolve to exactly one
+commit.
+
+Projects may layer additional version strings (e.g. a vocabulary
+version folded into derived identifiers); bump those by the same
+"did interpretation change" test, and mirror them into the tool
+version's minor segment when they advance.
